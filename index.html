@@ -11,11 +11,10 @@
         <meta property="og:title" content="RomanXYZ Science Team" />
         <meta property="og:description" content="Mapping the three-dimensional Universe with Roman grism spectroscopy." />
         <meta property="og:url" content="https://romanxyz.org/" />
-        <meta property="og:image" content="https://romanxyz.org/assets/img/romanxyz/bg-grism.jpg" />
+        <meta property="og:image" content="https://romanxyz.org/assets/img/romanxyz/bg-grism-j269.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="icon" type="image/svg+xml" href="assets/img/favicon-lya.svg" />
-        <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-        <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" href="assets/img/favicon-romanxyz.png" />
+        <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-romanxyz.png" />
         <!-- Font Awesome icons -->
         <script src="https://kit.fontawesome.com/907a526349.js" crossorigin="anonymous"></script>
         <!-- Google fonts-->
@@ -68,14 +67,44 @@
             }
             .program-card h3 { font-size: 1.1rem; line-height: 1.5; }
             .program-meta { font-size: 0.8rem; letter-spacing: 0.05rem; text-transform: uppercase; color: #64a19d; }
+            .construction-banner a { color: #fff; text-decoration: underline; }
+            /* logo in the navbar: light letters over the masthead, purple letters on the white (shrunk / mobile) bar */
+            .brand-logo { height: 2rem; width: auto; }
+            .brand-logo-light { display: none; }
+            @media (min-width: 992px) {
+                #mainNav:not(.navbar-shrink) .brand-logo-light { display: inline; }
+                #mainNav:not(.navbar-shrink) .brand-logo-dark { display: none; }
+            }
+            .masthead-logo { width: min(82vw, 720px); height: auto; }
+            .core-badge {
+                display: inline-block;
+                background: #64a19d;
+                color: #fff;
+                font-size: 0.7rem;
+                letter-spacing: 0.05rem;
+                text-transform: uppercase;
+                border-radius: 1rem;
+                padding: 0.15rem 0.6rem;
+            }
+            .member-card { border: 0; border-bottom: 0.2rem solid #64a19d; }
+            .member-card .card-body { padding: 1.25rem 0.75rem; }
+            .member-photo { width: 5.5rem; height: 5.5rem; border-radius: 50%; object-fit: cover; }
+            .member-name { font-size: 0.95rem; line-height: 1.3; }
+            .member-aff { font-size: 0.75rem; color: rgba(0, 0, 0, 0.5); line-height: 1.35; }
+            .stat-number { font-size: 1.6rem; font-weight: 700; color: #64a19d; white-space: nowrap; }
+            .pub-card { border: 0; border-left: 0.25rem solid #64a19d; text-align: left; }
+            .pub-card h3 { font-size: 1.1rem; line-height: 1.5; }
+            .news-list { list-style: none; padding-left: 0; text-align: left; }
+            .news-list li { margin-bottom: 0.5rem; }
+            .news-date { color: #64a19d; font-weight: 600; margin-right: 0.5rem; }
         </style>
     </head>
     <body id="page-top">
-        <div class="construction-banner" role="status">Website under construction</div>
+        <div class="construction-banner" role="status">RomanXYZ I and II submitted (December 2026) &middot; <a class="js-scroll-trigger" href="#publications">arXiv links coming soon</a></div>
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
             <div class="container">
-                <a class="navbar-brand js-scroll-trigger" href="#page-top">RomanXYZ</a>
+                <a class="navbar-brand js-scroll-trigger" href="#page-top"><img class="brand-logo brand-logo-light" src="assets/img/logo/romanxyz_logo_on_dark_sm.png" width="600" height="146" alt="RomanXYZ" /><img class="brand-logo brand-logo-dark" src="assets/img/logo/romanxyz_logo_on_light_sm.png" width="600" height="146" alt="RomanXYZ" /></a>
                 <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                     Menu
                     <i class="fas fa-bars"></i>
@@ -83,6 +112,7 @@
                 <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav ml-auto">
                         <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#science">Science</a></li>
+                        <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#results">First Results</a></li>
                         <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#programs">Programs</a></li>
                         <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#tools">Tools</a></li>
                         <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#team">Team</a></li>
@@ -92,18 +122,18 @@
                 </div>
             </div>
         </nav>
-        <!-- Masthead: a simulated Roman G150 grism exposure (Wang et al. 2022, SCA 9)-->
-        <header class="masthead" style="background: linear-gradient(to bottom, rgba(22, 22, 22, 0.45) 0%, rgba(22, 22, 22, 0.65) 75%, #161616 100%), url('assets/img/romanxyz/bg-grism.jpg'); background-position: center; background-repeat: no-repeat; background-attachment: scroll; background-size: cover;">
+        <!-- Masthead: one real G150 grism exposure of J269+65 (program 1012, 298 s, detector SCA02)-->
+        <header class="masthead" style="background: linear-gradient(to bottom, rgba(22, 22, 22, 0.45) 0%, rgba(22, 22, 22, 0.65) 75%, #161616 100%), url('assets/img/romanxyz/bg-grism-j269.jpg'); background-position: center; background-repeat: no-repeat; background-attachment: scroll; background-size: cover;">
             <div class="container d-flex h-100 align-items-center">
                 <div class="mx-auto text-center">
-                    <h1 class="mx-auto my-0 text-uppercase">RomanXYZ</h1>
+                    <h1 class="mx-auto my-0"><img class="masthead-logo" src="assets/img/logo/romanxyz_logo_on_dark.png" width="1400" height="340" alt="RomanXYZ" /></h1>
                     <p class="text-white text-uppercase mt-3 mb-0" style="letter-spacing: 0.4rem;">Science Team</p>
                     <h2 class="text-white mx-auto mt-2 mb-4">Mapping the three-dimensional Universe with Roman grism spectroscopy</h2>
                     <p class="text-white-50 mx-auto mb-5" style="max-width: 850px; font-size: 1.2rem;">
                         Building on our experience with JWST imaging and spectroscopy, we use the Nancy Grace Roman Space Telescope to study galaxy evolution, large-scale structure, and the connection between galaxies and the intergalactic medium.
                     </p>
                     <p style="color:white"><small>
-                        Background: a simulated Roman G150 grism exposure. Every streak is the spectrum of one galaxy or star. (Simulation: <a href="https://roman.ipac.caltech.edu/page/galaxy-redshift-survey-sim-html">Wang et al. 2022</a>)
+                        Background: one detector of a single 298 s Roman G150 grism exposure of the J269+65 commissioning field. Every streak is the spectrum of one galaxy or star (<a class="js-scroll-trigger" href="#results">RomanXYZ I</a>).
                     </small></p>
                     <a class="btn btn-primary js-scroll-trigger" href="#science">Learn more</a>
                 </div>
@@ -135,6 +165,36 @@
                         <i class="fas fa-wave-square fa-2x science-icon mb-3"></i>
                         <h3 class="h5 text-white">Galaxies and the Intergalactic Medium</h3>
                         <p class="text-white-50 small mb-0" style="margin-bottom: 0;">We combine Roman galaxy samples with Subaru narrowband imaging and Rubin photometry to relate galaxies to Ly&alpha; transmission and to the neutral gas in damped Ly&alpha; absorbers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- First results (RomanXYZ I)-->
+        <section class="projects-section bg-white" id="results" style="padding: 7rem 0;">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-9 text-center">
+                        <h2 class="text-black mb-4">First Results from Roman Commissioning Data</h2>
+                        <p class="text-black-50">
+                            In <b>RomanXYZ I</b>, we use our pipeline on 5.8 hr of G150 grism exposures of J269+65, a 1.09 deg<sup>2</sup> commissioning field in the Euclid Deep Field North. We measure robust emission-line redshifts for 8,408 galaxies and active galactic nuclei at 0.5 &lt; z &lt; 4.0. The three-dimensional map reveals sheet-like walls of galaxies that span the field, along with candidate overdensities. In <b>RomanXYZ II</b>, we report the discovery of a little red dot at z = 1.03 in the same data.
+                        </p>
+                        <p class="text-black-50 mb-0">The photometric and emission-line catalogs, the spectra and the RomanXYZ code will be released here upon publication of RomanXYZ I.</p>
+                    </div>
+                </div>
+                <div class="row justify-content-center text-center mb-5">
+                    <div class="col-6 col-md-3 mb-3"><div class="stat-number">8,408</div><div class="small text-black-50">robust emission-line redshifts at 0.5 &lt; z &lt; 4.0</div></div>
+                    <div class="col-6 col-md-3 mb-3"><div class="stat-number">97%</div><div class="small text-black-50">of matched redshifts agree with JWST/NIRSpec or DESI</div></div>
+                    <div class="col-6 col-md-3 mb-3"><div class="stat-number">4.0&times;10<sup>&minus;17</sup></div><div class="small text-black-50">erg s<sup>&minus;1</sup> cm<sup>&minus;2</sup>: median 5&sigma; H&alpha; line-flux limit in the deep area</div></div>
+                    <div class="col-6 col-md-3 mb-3"><div class="stat-number">1.09 deg<sup>2</sup></div><div class="small text-black-50">of commissioning grism data in a single field</div></div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <img class="img-fluid mb-2" src="assets/img/romanxyz/paper1_fig1_field.jpg" width="1571" height="1792" alt="The J269+65 commissioning field: a color composite of the full field, one detector in the direct images, and the same detector in a single grism exposure" loading="lazy" />
+                        <p class="figure-caption-dark mb-0">The J269+65 field (RomanXYZ I, Figure 1). (a) F184/F158/F106 color composite, with the deep F146 area outlined. (b) One detector of a grism exposure in the same colors. (c) The same detector in a single 298 s grism exposure: every streak is the spectrum of a galaxy or star.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <img class="img-fluid mb-2" src="assets/img/romanxyz/paper1_fig2_stack.jpg" width="1423" height="1015" alt="Line spectra of the 8,408 robust emitters sorted by redshift, showing the tracks of the [O II], H-beta, [O III], H-alpha, [S II] and [S III] lines" loading="lazy" />
+                        <p class="figure-caption-dark mb-0">Line spectra of the 8,408 robust emitters, sorted by redshift (RomanXYZ I, Figure 2). The tracks of [O&nbsp;II], H&beta;, [O&nbsp;III], H&alpha;, [S&nbsp;II] and [S&nbsp;III] run across the G150 band. Inset: the redshift distribution by anchor line.</p>
                     </div>
                 </div>
             </div>
@@ -233,9 +293,10 @@
                         <div class="card team-card h-100">
                             <div class="card-body text-center">
                                 <img class="team-photo mb-3" src="assets/img/team/yongda_zhu.jpg" width="400" height="400" alt="Yongda Zhu" loading="lazy" />
+                                <p class="mb-2"><span class="core-badge">Core developer</span></p>
                                 <h3 class="m-0"><a href="https://ydzhuastro.github.io/">Yongda Zhu</a></h3>
                                 <p class="team-title mt-2 mb-1">Assistant Research Professor</p>
-                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona</p>
+                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona, USA</p>
                                 <p class="small text-black-50 mb-0">Cosmic reionization, the intergalactic medium, and high-redshift galaxies</p>
                             </div>
                         </div>
@@ -244,9 +305,10 @@
                         <div class="card team-card h-100">
                             <div class="card-body text-center">
                                 <img class="team-photo mb-3" src="assets/img/team/minghao_yue.jpg" width="400" height="400" alt="Minghao Yue" loading="lazy" />
+                                <p class="mb-2"><span class="core-badge">Core developer</span></p>
                                 <h3 class="m-0"><a href="https://astro.arizona.edu/person/minghao-yue">Minghao Yue</a></h3>
                                 <p class="team-title mt-2 mb-1">Bart J. Bok Fellow</p>
-                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona</p>
+                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona, USA</p>
                                 <p class="small text-black-50 mb-0">Supermassive black holes, galaxy evolution, the reionization era, and strong gravitational lensing</p>
                             </div>
                         </div>
@@ -255,9 +317,10 @@
                         <div class="card team-card h-100">
                             <div class="card-body text-center">
                                 <img class="team-photo mb-3" src="assets/img/team/jiani_ding.jpg" width="400" height="400" alt="Jiani Ding" loading="lazy" />
+                                <p class="mb-2"><span class="core-badge">Core developer</span></p>
                                 <h3 class="m-0"><a href="https://astro.arizona.edu/person/jiani-ding">Jiani Ding</a></h3>
                                 <p class="team-title mt-2 mb-1">Postdoctoral Research Associate</p>
-                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona</p>
+                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona, USA</p>
                                 <p class="small text-black-50 mb-0">The intergalactic medium, local dwarf galaxies and stellar streams, and large sky surveys such as DESI</p>
                             </div>
                         </div>
@@ -268,7 +331,7 @@
                                 <img class="team-photo mb-3" src="assets/img/team/xiaohui_fan.jpg" width="400" height="400" alt="Xiaohui Fan" loading="lazy" />
                                 <h3 class="m-0"><a href="https://astro.arizona.edu/person/xiaohui-fan">Xiaohui Fan</a></h3>
                                 <p class="team-title mt-2 mb-1">Regents Professor</p>
-                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona</p>
+                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona, USA</p>
                                 <p class="small text-black-50 mb-0">The most distant quasars, early supermassive black holes, and the end of reionization</p>
                             </div>
                         </div>
@@ -279,7 +342,7 @@
                                 <img class="team-photo mb-3" src="assets/img/team/tim_eifler.jpg" width="400" height="400" alt="Tim Eifler" loading="lazy" />
                                 <h3 class="m-0"><a href="https://astro.arizona.edu/person/tim-eifler">Tim Eifler</a></h3>
                                 <p class="team-title mt-2 mb-1">Professor</p>
-                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona</p>
+                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona, USA</p>
                                 <p class="small text-black-50 mb-0">Dark energy, dark matter and modified gravity from combined weak lensing, clustering and CMB lensing</p>
                             </div>
                         </div>
@@ -290,7 +353,7 @@
                                 <img class="team-photo mb-3" src="assets/img/team/eiichi_egami.jpg" width="400" height="400" alt="Eiichi Egami" loading="lazy" />
                                 <h3 class="m-0"><a href="https://astro.arizona.edu/person/eiichi-egami">Eiichi Egami</a></h3>
                                 <p class="team-title mt-2 mb-1">Research Professor</p>
-                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona</p>
+                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona, USA</p>
                                 <p class="small text-black-50 mb-0">Galaxies in the reionization era, infrared-luminous galaxies, and galaxy clusters as cosmic telescopes</p>
                             </div>
                         </div>
@@ -301,8 +364,280 @@
                                 <img class="team-photo mb-3" src="assets/img/team/fabian_hervas_peters.jpg" width="400" height="400" alt="Fabian Hervas-Peters" loading="lazy" />
                                 <h3 class="m-0"><a href="https://astro.arizona.edu/person/fabian-hervas-peters">Fabian Hervas&#8209;Peters</a></h3>
                                 <p class="team-title mt-2 mb-1">Cosmological Data Analysis Fellow</p>
-                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona</p>
+                                <p class="small text-black-50 mb-3">Steward Observatory, University of Arizona, USA</p>
                                 <p class="small text-black-50 mb-0">Weak lensing and intrinsic alignments as probes of dark matter and dark energy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/arshia_akhtarkavan.jpg" width="400" height="400" alt="Arshia Akhtarkavan" loading="lazy" />
+                                <h4 class="member-name mb-1"><a href="https://aakavan.com/">Arshia Akhtarkavan</a></h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for George D. Becker" loading="lazy" />
+                                <h4 class="member-name mb-1">George D. Becker</h4>
+                                <p class="member-aff mb-0">University of California, Riverside, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Andrew J. Bunker" loading="lazy" />
+                                <h4 class="member-name mb-1">Andrew J. Bunker</h4>
+                                <p class="member-aff mb-0">University of Oxford, UK</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Jaclyn B. Champagne" loading="lazy" />
+                                <h4 class="member-name mb-1">Jaclyn B. Champagne</h4>
+                                <p class="member-aff mb-0">Space Telescope Science Institute, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Yu-Hsiu Huang" loading="lazy" />
+                                <h4 class="member-name mb-1">Yu-Hsiu Huang</h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Zhiyuan Ji" loading="lazy" />
+                                <h4 class="member-name mb-1">Zhiyuan Ji</h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Xiangyu Jin" loading="lazy" />
+                                <h4 class="member-name mb-1">Xiangyu Jin</h4>
+                                <p class="member-aff mb-0">University of Michigan, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Laura C. Keating" loading="lazy" />
+                                <h4 class="member-name mb-1">Laura C. Keating</h4>
+                                <p class="member-aff mb-0">University of Edinburgh, UK</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Elisabeth Krause" loading="lazy" />
+                                <h4 class="member-name mb-1">Elisabeth Krause</h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Yongming Liang" loading="lazy" />
+                                <h4 class="member-name mb-1">Yongming Liang</h4>
+                                <p class="member-aff mb-0">NAOJ &amp; ICRR, University of Tokyo, Japan</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Xiaojing Lin" loading="lazy" />
+                                <h4 class="member-name mb-1">Xiaojing Lin</h4>
+                                <p class="member-aff mb-0">Westlake University, China</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/yichen_liu.jpg" width="400" height="400" alt="Yichen Liu" loading="lazy" />
+                                <h4 class="member-name mb-1"><a href="https://yliu.fit/">Yichen Liu</a></h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Jianwei Lyu" loading="lazy" />
+                                <h4 class="member-name mb-1">Jianwei Lyu</h4>
+                                <p class="member-aff mb-0">Nanjing University, China</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/zheng_ma.jpg" width="400" height="400" alt="Zheng Ma" loading="lazy" />
+                                <h4 class="member-name mb-1"><a href="https://zhengmaastro.github.io/">Zheng Ma</a></h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Emily Macbeth" loading="lazy" />
+                                <h4 class="member-name mb-1">Emily Macbeth</h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Sangeeta Malhotra" loading="lazy" />
+                                <h4 class="member-name mb-1">Sangeeta Malhotra</h4>
+                                <p class="member-aff mb-0">NASA Goddard Space Flight Center, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Katherine Panebianco" loading="lazy" />
+                                <h4 class="member-name mb-1">Katherine Panebianco</h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Maria Pudoka" loading="lazy" />
+                                <h4 class="member-name mb-1">Maria Pudoka</h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/david_puskas.jpg" width="400" height="400" alt="D&aacute;vid Pusk&aacute;s" loading="lazy" />
+                                <h4 class="member-name mb-1">D&aacute;vid Pusk&aacute;s</h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for James E. Rhoads" loading="lazy" />
+                                <h4 class="member-name mb-1">James E. Rhoads</h4>
+                                <p class="member-aff mb-0">NASA Goddard Space Flight Center, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Pierluigi Rinaldi" loading="lazy" />
+                                <h4 class="member-name mb-1">Pierluigi Rinaldi</h4>
+                                <p class="member-aff mb-0">University of Texas at Austin, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Tristen Shields" loading="lazy" />
+                                <h4 class="member-name mb-1">Tristen Shields</h4>
+                                <p class="member-aff mb-0">Yale University &amp; University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Fengwu Sun" loading="lazy" />
+                                <h4 class="member-name mb-1">Fengwu Sun</h4>
+                                <p class="member-aff mb-0">Westlake University, China</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Yang Sun" loading="lazy" />
+                                <h4 class="member-name mb-1">Yang Sun</h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Wei Leong Tee" loading="lazy" />
+                                <h4 class="member-name mb-1">Wei Leong Tee</h4>
+                                <p class="member-aff mb-0">Pennsylvania State University, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Feige Wang" loading="lazy" />
+                                <h4 class="member-name mb-1">Feige Wang</h4>
+                                <p class="member-aff mb-0">University of Michigan, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Christopher N. A. Willmer" loading="lazy" />
+                                <h4 class="member-name mb-1">Christopher N. A. Willmer</h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Jiachuan Xu" loading="lazy" />
+                                <h4 class="member-name mb-1">Jiachuan Xu</h4>
+                                <p class="member-aff mb-0">Northeastern University, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/placeholder.svg" width="400" height="400" alt="Photo placeholder for Jinyi Yang" loading="lazy" />
+                                <h4 class="member-name mb-1">Jinyi Yang</h4>
+                                <p class="member-aff mb-0">University of Michigan, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4">
+                        <div class="card member-card h-100">
+                            <div class="card-body text-center">
+                                <img class="member-photo mb-2" src="assets/img/team/junyu_zhang.jpg" width="400" height="400" alt="Junyu Zhang" loading="lazy" />
+                                <h4 class="member-name mb-1">Junyu Zhang</h4>
+                                <p class="member-aff mb-0">University of Arizona, USA</p>
                             </div>
                         </div>
                     </div>
@@ -315,8 +650,33 @@
                 <div class="row justify-content-center">
                     <div class="col-lg-8 text-center">
                         <h2 class="text-black mb-4">Publications</h2>
-                        <p class="text-black-50"><b>Coming soon.</b></p>
-                        <p class="text-black-50 mb-0">RomanXYZ publications and associated data releases will be listed here.</p>
+                        <ul class="news-list text-black-50 mb-5">
+                            <li><span class="news-date">2026 Dec 17</span>RomanXYZ I and II submitted. arXiv links will be added here.</li>
+                            <li><span class="news-date">2026 Dec 8</span>The first Roman commissioning data become public.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 mb-4">
+                        <div class="card pub-card shadow-sm">
+                            <div class="card-body">
+                                <p class="program-meta mb-2">Submitted to ApJ &middot; arXiv: pending</p>
+                                <h3 class="mb-2">RomanXYZ I. Galaxies and the Cosmic Web at Cosmic Noon from Roman Commissioning Grism Spectroscopy</h3>
+                                <p class="text-black-50 mb-0">Y. Zhu, M. Yue, J. Ding, X. Fan, E. Egami, T. Eifler, F. Hervas-Peters, et al.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 mb-4">
+                        <div class="card pub-card shadow-sm">
+                            <div class="card-body">
+                                <p class="program-meta mb-2">Submitted to ApJL &middot; arXiv: pending</p>
+                                <h3 class="mb-2">RomanXYZ II. The Discovery of a z &sim; 1 LRD from the Roman Space Telescope Commissioning Data</h3>
+                                <p class="text-black-50 mb-0">Y. Liu, Y. Zhu, X. Lin, X. Fan, et al.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <p class="text-black-50 small mb-0"><b>In preparation:</b> galaxies and the Ly&alpha; forest; a high-purity emission-line catalog and metal-poor galaxies at cosmic noon; broad-line AGN; overdensities; galaxy kinematics and kinematic lensing; galaxy-scale strong lenses.</p>
                     </div>
                 </div>
             </div>
@@ -328,6 +688,7 @@
                     <div class="col-lg-8 text-center">
                         <h2 class="text-black mb-4">Data Access</h2>
                         <p class="text-black-50">RomanXYZ aims to provide openly accessible and reproducible scientific data products.</p>
+                        <p class="text-black-50"><b>Data release v1.0p (J269+65):</b> the photometric and emission-line catalogs of RomanXYZ I, with the 1-D and 2-D spectra, will be available here upon publication. The RomanXYZ code will be released on <a href="https://github.com/romanxyz-astro">GitHub</a> at the same time.</p>
                         <p class="text-black-50 mb-0">Users of publicly released RomanXYZ products are requested to cite the corresponding data release and associated publications. Specific usage terms and citation instructions will accompany each release. Non-public data are not distributed through this website.</p>
                     </div>
                 </div>

@@ -13,9 +13,8 @@
         <meta property="og:url" content="https://romanxyz.org/pipeline.html" />
         <meta property="og:image" content="https://romanxyz.org/assets/img/romanxyz/pipeline_one_sca.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="icon" type="image/svg+xml" href="assets/img/favicon-lya.svg" />
-        <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-        <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" href="assets/img/favicon-romanxyz.png" />
+        <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-romanxyz.png" />
         <!-- Font Awesome icons -->
         <script src="https://kit.fontawesome.com/907a526349.js" crossorigin="anonymous"></script>
         <!-- Google fonts-->
@@ -76,14 +75,21 @@
                 text-align: center;
             }
             #mainNav { top: 1.75rem; }
+            .construction-banner a { color: #fff; text-decoration: underline; }
+            .brand-logo { height: 2rem; width: auto; }
+            .brand-logo-light { display: none; }
+            @media (min-width: 992px) {
+                #mainNav:not(.navbar-shrink) .brand-logo-light { display: inline; }
+                #mainNav:not(.navbar-shrink) .brand-logo-dark { display: none; }
+            }
         </style>
     </head>
     <body id="page-top">
-        <div class="construction-banner" role="status">Website under construction</div>
+        <div class="construction-banner" role="status">RomanXYZ I and II submitted (December 2026) &middot; <a href="index.html#publications">arXiv links coming soon</a></div>
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
             <div class="container">
-                <a class="navbar-brand" href="index.html">RomanXYZ</a>
+                <a class="navbar-brand" href="index.html"><img class="brand-logo brand-logo-light" src="assets/img/logo/romanxyz_logo_on_dark_sm.png" width="600" height="146" alt="RomanXYZ" /><img class="brand-logo brand-logo-dark" src="assets/img/logo/romanxyz_logo_on_light_sm.png" width="600" height="146" alt="RomanXYZ" /></a>
                 <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                     Menu
                     <i class="fas fa-bars"></i>
@@ -91,6 +97,7 @@
                 <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav ml-auto">
                         <li class="nav-item"><a class="nav-link" href="index.html#science">Science</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#results">First Results</a></li>
                         <li class="nav-item"><a class="nav-link" href="index.html#programs">Programs</a></li>
                         <li class="nav-item active"><a class="nav-link" href="index.html#tools" aria-current="page">Tools</a></li>
                         <li class="nav-item"><a class="nav-link" href="index.html#team">Team</a></li>
@@ -119,10 +126,10 @@
                     <div class="col-lg-9 text-center">
                         <h2 class="text-black mb-4">The RomanXYZ grism pipeline</h2>
                         <p class="text-black-50">
-                            The <b>Roman Wide Field Instrument</b> carries a slitless <b>G150 grism</b> covering 1.00&ndash;1.93 &mu;m at a wavelength-dependent resolving power of R = 461 &lambda;/&mu;m (about 460&ndash;890 across the band). Every exposure records the spectrum of every source on 18 detectors at once, with no target pre-selection. This spectroscopy is a core component of the <b>High-Latitude Wide-Area Survey</b>, which will measure redshifts from H&alpha; (z = 0.5&ndash;1.9), [O&nbsp;III] (z = 1.0&ndash;2.9) and [O&nbsp;II] (z = 1.7&ndash;4.2) over thousands of square degrees.
+                            The <b>Roman Wide Field Instrument</b> carries a slitless <b>G150 grism</b> covering 0.97&ndash;1.92 &mu;m at a wavelength-dependent resolving power of R &asymp; 460 &lambda;/&mu;m (about 450&ndash;880 across the band). Every exposure records the spectrum of every source on 18 detectors at once, with no target pre-selection. This spectroscopy is a core component of the <b>High-Latitude Wide-Area Survey</b>, which will measure redshifts from H&alpha; (z = 0.5&ndash;1.9), [O&nbsp;III] (z = 1.0&ndash;2.9) and [O&nbsp;II] (z = 1.7&ndash;4.2) over thousands of square degrees.
                         </p>
                         <p class="text-black-50">
-                            We develop the <b>RomanXYZ</b> grism pipeline for the analyses in our science programs, building on our experience with JWST imaging and slitless spectroscopy. Starting from count-rate (L2) images, it produces source catalogs, flux-calibrated 2-D and 1-D spectra with exact error and covariance propagation, contamination models, emission-line redshifts, emission-line maps, and per-exposure <b>kinematic stamps</b> for rotation-curve and kinematic-lensing studies. The step sequence, products and command-line interface follow the JWST/NIRCam slitless reduction, adapted to Roman. Traces and sensitivities come from the inflight optical model.
+                            We develop the <b>RomanXYZ</b> grism pipeline for the analyses in our science programs, building on our experience with JWST imaging and slitless spectroscopy. Starting from count-rate (L2) images, it produces source catalogs, flux-calibrated 2-D and 1-D spectra with exact error and covariance propagation, contamination models, emission-line redshifts, emission-line maps, and per-exposure <b>kinematic stamps</b> for rotation-curve and kinematic-lensing studies. The step sequence, products and command-line interface follow the JWST/NIRCam slitless reduction, adapted to Roman. On the commissioning data, RomanXYZ refits the trace model to field stars, calibrates the fluxes with the in-flight sensitivity measured from standard stars, and models the contamination from all neighbors in orders 0&ndash;2.
                         </p>
                         <p class="text-black-50 mb-0">
                             One command, <code>romanxyz reduce</code>, runs the full chain. Every step writes a status table and can be re-run on its own.
@@ -213,7 +220,30 @@
                 <div class="row">
                     <div class="col-md-10 col-lg-8 mx-auto text-center">
                         <i class="fas fa-check-double fa-2x mb-2 text-white"></i>
-                        <h2 class="text-white mb-3">Validated on simulations</h2>
+                        <h2 class="text-white mb-3">Tested on commissioning data</h2>
+                        <p class="text-white-50 mb-4">RomanXYZ v1.0 on the J269+65 commissioning field (<a href="index.html#publications">RomanXYZ I</a>).</p>
+                        <table class="table text-left mb-5">
+                            <caption class="sr-only">RomanXYZ results on the Roman commissioning data</caption>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><span class="stat-number">8,408</span></th>
+                                    <td>Robust emission-line redshifts at 0.5 &lt; z &lt; 4.0 over 1.09 deg<sup>2</sup>, from 5.8 hr of grism exposures</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><span class="stat-number">97%</span></th>
+                                    <td>Matched robust emitters with H&alpha; or [O&nbsp;III] in the band whose redshifts agree with JWST/NIRSpec or DESI</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><span class="stat-number">0.0018</span></th>
+                                    <td>Redshift precision &sigma;<sub>z</sub> at z = 1</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><span class="stat-number">4.0&times;10<sup>&minus;17</sup></span></th>
+                                    <td>Median formal 5&sigma; H&alpha; line-flux limit (erg s<sup>&minus;1</sup> cm<sup>&minus;2</sup>) in the deep area</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3 class="h4 text-white mb-3">Validated on simulations</h3>
                         <p class="text-white-50 mb-5">Injection tests with exact truth, full-field roman_disperser pointings at two roll angles, the <a href="https://roman.ipac.caltech.edu/page/galaxy-redshift-survey-sim-html">Wang et al. (2022) simulations</a>, and a sheared rotating-disk set for kinematic lensing.</p>
                         <table class="table text-left">
                             <caption class="sr-only">RomanXYZ simulation validation results</caption>
@@ -247,7 +277,7 @@
                     <div class="col-lg-9 text-center">
                         <h2 class="text-black mb-4">Get started</h2>
                         <p class="text-black-50">
-                            RomanXYZ is written in Python and installs with <a href="https://pixi.sh">pixi</a>. The quick-start example simulates one detector at two roll angles and runs the whole chain in about a minute. An open-source release is coming soon.
+                            RomanXYZ is written in Python and installs with <a href="https://pixi.sh">pixi</a>. The quick-start example simulates one detector at two roll angles and runs the whole chain in about a minute. The open-source release will accompany the publication of RomanXYZ I.
                         </p>
 <pre class="code-block mb-4">pixi install &amp;&amp; pixi run fetch-refdata &amp;&amp; pixi run test
 pixi run fetch-simdata --sca 9
@@ -257,9 +287,9 @@ pixi run python examples/quickstart/run_quickstart.py
 pixi run python scripts/validation/make_injection_sim.py ../test_data/inject
 pixi run romanxyz reduce --config configs/inject.yaml --n-workers 8</pre>
                         <p class="text-black-50 mb-5">
-                            <b>Status:</b> early development (v0.1), tested on simulations. Interfaces and product formats may still change. The open-source release will use the MIT License; contributions and feedback from the Roman community are welcome.
+                            <b>Status:</b> version 1.0, used for RomanXYZ I on the Roman commissioning data. Interfaces and product formats may still change. The open-source release will use the MIT License, and contributions and feedback from the Roman community are welcome.
                         </p>
-                        <a class="btn btn-primary mb-2" href="https://github.com/ydzhuastro/RomanXYZ"><i class="fab fa-github mr-2"></i>GitHub: open release soon</a>
+                        <a class="btn btn-primary mb-2" href="https://github.com/romanxyz-astro"><i class="fab fa-github mr-2"></i>GitHub: release upon publication</a>
                         <a class="btn btn-primary mb-2" href="https://ydzhuastro.github.io/#contact"><i class="fas fa-envelope mr-2"></i>Contact us to join as an early user</a>
                     </div>
                 </div>
