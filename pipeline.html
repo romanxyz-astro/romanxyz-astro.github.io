@@ -11,7 +11,7 @@
         <meta property="og:title" content="Science Tools - RomanXYZ" />
         <meta property="og:description" content="The grism analysis pipeline we develop for our Roman science programs." />
         <meta property="og:url" content="https://romanxyz.org/pipeline.html" />
-        <meta property="og:image" content="https://romanxyz.org/assets/img/romanxyz/pipeline_one_sca.jpg" />
+        <meta property="og:image" content="https://romanxyz.org/assets/img/romanxyz/paper1_fig12_workflow.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" type="image/png" href="assets/img/favicon-romanxyz.png" />
         <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-romanxyz.png" />
@@ -32,8 +32,9 @@
         <!-- RomanXYZ page additions (everything else comes from css/styles.css) -->
         <style>
             .figure-caption-dark { color: rgba(0, 0, 0, 0.5); font-size: 0.85rem; }
-            .step-list { padding-left: 1.2rem; }
-            .step-list li { margin-bottom: 0.4rem; }
+            .step-card { border: 0; border-top: 0.25rem solid #64a19d; }
+            .step-card h3 { font-size: 1.1rem; }
+            .step-num { color: #64a19d; font-weight: 700; margin-right: 0.35rem; }
             .code-block {
                 background: #161616;
                 color: rgba(255, 255, 255, 0.85);
@@ -47,7 +48,7 @@
             .stat-number { font-size: 1.6rem; font-weight: 700; color: #64a19d; white-space: nowrap; }
             .page-header {
                 padding: 10rem 0 6rem;
-                background: linear-gradient(to bottom, rgba(22, 22, 22, 0.55) 0%, rgba(22, 22, 22, 0.75) 75%, #161616 100%), url('assets/img/romanxyz/bg-grism.jpg');
+                background: linear-gradient(to bottom, rgba(22, 22, 22, 0.55) 0%, rgba(22, 22, 22, 0.75) 75%, #161616 100%), url('assets/img/romanxyz/bg-grism-j269.jpg');
                 background-position: center;
                 background-repeat: no-repeat;
                 background-size: cover;
@@ -60,22 +61,6 @@
             @media (min-width: 992px) {
                 .page-header h1 { font-size: 4rem; letter-spacing: 0.6rem; }
             }
-            .construction-banner {
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                z-index: 1040;
-                height: 1.75rem;
-                line-height: 1.75rem;
-                background: #64a19d;
-                color: #fff;
-                font-size: 0.8rem;
-                letter-spacing: 0.05rem;
-                text-align: center;
-            }
-            #mainNav { top: 1.75rem; }
-            .construction-banner a { color: #fff; text-decoration: underline; }
             .brand-logo { height: 2rem; width: auto; }
             .brand-logo-light { display: none; }
             @media (min-width: 992px) {
@@ -85,7 +70,6 @@
         </style>
     </head>
     <body id="page-top">
-        <div class="construction-banner" role="status">RomanXYZ I and II submitted (December 2026) &middot; <a href="index.html#publications">arXiv links coming soon</a></div>
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
             <div class="container">
@@ -107,7 +91,7 @@
                 </div>
             </div>
         </nav>
-        <!-- Page header: a simulated Roman G150 grism exposure (Wang et al. 2022, SCA 9)-->
+        <!-- Page header: one real G150 grism exposure of J269+65 (program 1012, 298 s, SCA02)-->
         <header class="page-header text-center">
             <div class="container">
                 <h1 class="text-uppercase text-white mb-3">Science Tools</h1>
@@ -126,33 +110,64 @@
                     <div class="col-lg-9 text-center">
                         <h2 class="text-black mb-4">The RomanXYZ grism pipeline</h2>
                         <p class="text-black-50">
-                            The <b>Roman Wide Field Instrument</b> carries a slitless <b>G150 grism</b> covering 0.97&ndash;1.92 &mu;m at a wavelength-dependent resolving power of R &asymp; 460 &lambda;/&mu;m (about 450&ndash;880 across the band). Every exposure records the spectrum of every source on 18 detectors at once, with no target pre-selection. This spectroscopy is a core component of the <b>High-Latitude Wide-Area Survey</b>, which will measure redshifts from H&alpha; (z = 0.5&ndash;1.9), [O&nbsp;III] (z = 1.0&ndash;2.9) and [O&nbsp;II] (z = 1.7&ndash;4.2) over thousands of square degrees.
+                            The <b>Roman Wide Field Instrument</b> carries a slitless <b>G150 grism</b> covering 0.97&ndash;1.92 &mu;m at a resolving power of R &asymp; 460 &lambda;/&mu;m. Every exposure records the spectrum of every source on 18 detectors at once, with no target pre-selection. This spectroscopy is a core component of the <b>High-Latitude Wide-Area Survey</b>, which will measure redshifts from H&alpha; (z = 0.5&ndash;1.9), [O&nbsp;III] (z = 0.9&ndash;2.8) and [O&nbsp;II] (z = 1.6&ndash;4.2) over thousands of square degrees.
                         </p>
                         <p class="text-black-50">
-                            We develop the <b>RomanXYZ</b> grism pipeline for the analyses in our science programs, building on our experience with JWST imaging and slitless spectroscopy. Starting from count-rate (L2) images, it produces source catalogs, flux-calibrated 2-D and 1-D spectra with exact error and covariance propagation, contamination models, emission-line redshifts, emission-line maps, and per-exposure <b>kinematic stamps</b> for rotation-curve and kinematic-lensing studies. The step sequence, products and command-line interface follow the JWST/NIRCam slitless reduction, adapted to Roman. On the commissioning data, RomanXYZ refits the trace model to field stars, calibrates the fluxes with the in-flight sensitivity measured from standard stars, and models the contamination from all neighbors in orders 0&ndash;2.
-                        </p>
-                        <p class="text-black-50 mb-0">
-                            One command, <code>romanxyz reduce</code>, runs the full chain. Every step writes a status table and can be re-run on its own.
+                            RomanXYZ extends our JWST/NIRCam slitless reductions and builds upon <a href="https://github.com/fengwusun/nircam_grism">nircam_grism</a>. Starting from the mission-calibrated <code>romancal</code> L2 count-rate images, it produces mosaics and photometric catalogs, flux-calibrated 2-D and 1-D spectra with propagated covariances, contamination models, emission-line redshifts, line fluxes, line maps and per-exposure line stamps. Version 1.0 reduced the Roman commissioning data of <a href="index.html#results">RomanXYZ I</a>. One command, <code>romanxyz reduce</code>, runs the full chain, and every step writes a status table and can be re-run on its own.
                         </p>
                     </div>
                 </div>
-                <!-- Featured row-->
-                <div class="row align-items-center no-gutters mb-4 mb-lg-5">
-                    <div class="col-xl-8 col-lg-7">
-                        <img class="img-fluid mb-2" src="assets/img/romanxyz/pipeline_one_sca.jpg" width="1800" height="796" alt="One Roman detector through RomanXYZ: direct image, catalog, grism image, traces, contamination model, 2-D spectra, and a 1-D spectrum with H-beta, [OIII] and H-alpha at z = 1.497" loading="lazy" />
-                        <p class="figure-caption-dark mb-3 mb-lg-0">One detector (SCA 9) of the <a href="https://roman.ipac.caltech.edu/page/galaxy-redshift-survey-sim-html">Wang et al. (2022) simulation</a> through the pipeline: 8,025 sources &rarr; 5,924 spectra &rarr; 2,735 with an emission line at S/N &ge; 5. The galaxy shown has H&beta;, [O&nbsp;III] and H&alpha; at z = 1.497.</p>
+                <!-- Workflow (RomanXYZ I, Figure 12)-->
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-10">
+                        <img class="img-fluid mb-2" src="assets/img/romanxyz/paper1_fig12_workflow.png" width="1571" height="1255" alt="Flow chart of the RomanXYZ reduction: the imaging chain, the grism chain, line search and redshift posteriors, line fluxes and robust-emitter tests, and optional line stamps and maps" loading="lazy" />
+                        <p class="figure-caption-dark mb-0">The RomanXYZ reduction (RomanXYZ I, Figure 12). Top: imaging steps, from the cleaned direct images to the mosaics, catalogs and photometric redshifts. Middle: grism preparation, extraction, line search and redshifts. Bottom: line fluxes, the selection of robust emitters and optional products (dashed). Each box gives the step, its method and its products.</p>
                     </div>
-                    <div class="col-xl-4 col-lg-5">
-                        <div class="featured-text text-center text-lg-left">
-                            <h3 class="h4">The steps</h3>
-                            <ol class="step-list text-black-50 text-left mb-0">
-                                <li><b>Imaging</b>: sky subtraction, artifact and 1/<i>f</i> removal, astrometry, source catalog from the direct images</li>
-                                <li><b>Traces</b>: trace and sensitivity model for every source, with self-calibration of the trace zero point</li>
-                                <li><b>Contamination</b>: every neighbour dispersed from its own direct-image cutout, bright neighbours refined</li>
-                                <li><b>Extraction</b>: 2-D spectra per exposure, per roll angle and combined; boxcar and optimal 1-D spectra</li>
-                                <li><b>Science</b>: line search, template redshifts with an optional photo-z prior, line maps and kinematic stamps</li>
-                            </ol>
-                        </div>
+                </div>
+                <!-- Steps (RomanXYZ I, Appendix A)-->
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card step-card h-100 shadow-sm"><div class="card-body">
+                            <h3><span class="step-num">1</span>Imaging and catalogs</h3>
+                            <p class="text-black-50 small mb-0">Each direct image is aligned to Gaia DR3, cleaned of artifacts and correlated read noise, background-subtracted and combined into mosaics in every band. Sources are detected on the stack of all bands and get aperture, Kron and total fluxes in every band. Photometric redshifts come from Euclid where matched and from EAZY otherwise.</p>
+                        </div></div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card step-card h-100 shadow-sm"><div class="card-body">
+                            <h3><span class="step-num">2</span>Trace calibration</h3>
+                            <p class="text-black-50 small mb-0">Starting from the pre-flight <a href="https://github.com/roman-grs-pit/roman_disperser">roman_disperser</a> model, we refit the trace position of each detector to 2,414 isolated stars in the field. The median trace residuals fall from 37 and 141 pixels to 0.13 and 0.79 pixels across and along the dispersion, and the model also locates the zeroth orders.</p>
+                        </div></div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card step-card h-100 shadow-sm"><div class="card-body">
+                            <h3><span class="step-num">3</span>Contamination model</h3>
+                            <p class="text-black-50 small mb-0">Every source brighter than F146 = 27 is dispersed in orders 0, 1 and 2, with its own direct-image profile and a template spectrum at its photometric redshift, refined against the grism data for bright sources. The model and its uncertainty are kept as separate planes rather than subtracted.</p>
+                        </div></div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card step-card h-100 shadow-sm"><div class="card-body">
+                            <h3><span class="step-num">4</span>Extraction</h3>
+                            <p class="text-black-50 small mb-0">For each source and exposure, a cutout around the trace is flux-calibrated with its variance and covariance propagated through every resampling. Cutouts are coadded per dispersion direction and over all exposures, and boxcar and optimal 1-D spectra are extracted from the coadds.</p>
+                        </div></div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card step-card h-100 shadow-sm"><div class="card-body">
+                            <h3><span class="step-num">5</span>Lines and redshifts</h3>
+                            <p class="text-black-50 small mb-0">Lines at S/N &ge; 5 are tested as H&alpha;, [O&nbsp;III], [O&nbsp;II] and H&beta; and flagged for contamination, zeroth orders and other artifacts. Line-template fits with a photometric-redshift prior give redshift posteriors, whose probabilities are calibrated on NIRSpec redshifts and summarized as grades A, B and C.</p>
+                        </div></div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card step-card h-100 shadow-sm"><div class="card-body">
+                            <h3><span class="step-num">6</span>Flux calibration</h3>
+                            <p class="text-black-50 small mb-0">Grism fluxes use the in-flight G150 sensitivity measured from the CALSPEC standards GRW+70 5824 and AGK+81 266 (calibration program 1013), about 16% higher than the pre-flight curve. H&alpha; line fluxes and 5&sigma; limits come from a matched filter applied to each exposure's 2-D spectrum.</p>
+                        </div></div>
+                    </div>
+                </div>
+                <!-- One galaxy through the reduction (RomanXYZ I, Figure 17)-->
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-10">
+                        <img class="img-fluid mb-2" src="assets/img/romanxyz/paper1_fig17_walkthrough.jpg" width="1545" height="1657" alt="One galaxy through the RomanXYZ reduction: the F146 image, a strip of one grism exposure before and after cleaning and decontamination, the coadded 2-D spectrum and the optimal 1-D spectrum" loading="lazy" />
+                        <p class="figure-caption-dark mb-0">One galaxy through the reduction (RomanXYZ I, Figure 17): ID 238775, an [O&nbsp;III] and H&alpha; emitter at z = 1.611 with a Kron magnitude of 22.6. (a) F146 image. (b)&ndash;(e) A strip of one grism exposure around the galaxy's trace (dashed): the L2 count-rate image, after cleaning, the dispersed model of all sources, and the cleaned image minus the model of the neighbors. (f)&ndash;(i) The 2-D spectrum coadded over 54 exposures, its contamination model, the decontaminated spectrum and the continuum-filtered spectrum. (j) The optimal 1-D spectrum and the contamination estimate.</p>
                     </div>
                 </div>
                 <!-- Product cards-->
@@ -177,7 +192,7 @@
                         <div class="card h-100 border-0 shadow-sm">
                             <div class="card-body">
                                 <h3 class="card-title h4">Redshifts and beyond</h3>
-                                <p class="card-text text-black-50">Emission-line redshifts with probabilities, an EAZY photo-z prior from Roman imaging, emission-line maps on the sky, and kinematic stamps that drop into any kinematics code.</p>
+                                <p class="card-text text-black-50">Emission-line redshifts with calibrated probabilities and grades, a photometric-redshift prior from Euclid or EAZY, emission-line maps on the sky, and kinematic stamps that drop into any kinematics code.</p>
                             </div>
                         </div>
                     </div>
