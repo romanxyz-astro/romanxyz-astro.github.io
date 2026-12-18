@@ -45,6 +45,7 @@
                 white-space: pre-wrap;
                 word-break: break-word;
             }
+            .code-scroll { white-space: pre; overflow-x: auto; word-break: normal; }
             .stat-number { font-size: 1.6rem; font-weight: 700; color: #64a19d; white-space: nowrap; }
             .page-header {
                 padding: 10rem 0 6rem;
@@ -236,7 +237,7 @@
                     <div class="col-md-10 col-lg-8 mx-auto text-center">
                         <i class="fas fa-check-double fa-2x mb-2 text-white"></i>
                         <h2 class="text-white mb-3">Tested on commissioning data</h2>
-                        <p class="text-white-50 mb-4">RomanXYZ v1.0 on the J269+65 commissioning field (<a href="index.html#publications">RomanXYZ I</a>).</p>
+                        <p class="text-white-50 mb-4">RomanXYZ v1.0 on the J269+65 commissioning field (<a href="https://arxiv.org/abs/2612.27364">RomanXYZ I</a>).</p>
                         <table class="table text-left mb-5">
                             <caption class="sr-only">RomanXYZ results on the Roman commissioning data</caption>
                             <tbody>
@@ -292,15 +293,16 @@
                     <div class="col-lg-9 text-center">
                         <h2 class="text-black mb-4">Get started</h2>
                         <p class="text-black-50">
-                            RomanXYZ is written in Python and installs with <a href="https://pixi.sh">pixi</a>. The quick-start example simulates one detector at two roll angles and runs the whole chain in about a minute. The open-source release will accompany the publication of RomanXYZ I.
+                            RomanXYZ is written in Python and installs with <a href="https://pixi.sh">pixi</a>. The open-source release will accompany the publication of RomanXYZ I. The three commands below reduce one detector of real, public Roman data.
                         </p>
-<pre class="code-block mb-4">pixi install &amp;&amp; pixi run fetch-refdata &amp;&amp; pixi run test
-pixi run fetch-simdata --sca 9
-pixi run python examples/quickstart/run_quickstart.py
-
-# a larger test: six dithered exposures with injected lines
-pixi run python scripts/validation/make_injection_sim.py ../test_data/inject
-pixi run romanxyz reduce --config configs/inject.yaml --n-workers 8</pre>
+                        <p class="text-black-50 text-left mb-2"><b>1. Install</b> RomanXYZ with the official in-flight G150 optical model of the Roman Science Support Center (<a href="https://github.com/RomanSpaceTelescope/GDPS_optical_model">GDPS_optical_model</a>) and the sensitivity curves (about 2 MB):</p>
+<pre class="code-block code-scroll mb-4">pixi install -e gdps &amp;&amp; pixi run -e gdps fetch-refdata</pre>
+                        <p class="text-black-50 text-left mb-2"><b>2. Download one detector</b> of the J269+65 commissioning field from <a href="https://mast.stsci.edu/search/ui/#/roman">MAST</a>: SCA02 of three 298 s G150 exposures, the F106, F158 and F184 images that overlap it, and their gain references from CRDS (2.0 GB, a few minutes). The data are public and no login is needed. Give the script a directory to keep the data on another disk:</p>
+<pre class="code-block code-scroll mb-4">pixi run -e gdps python examples/flight_one_sca/get_one_sca.py</pre>
+                        <p class="text-black-50 text-left mb-2"><b>3. Reduce</b> it, from images and grism exposures to a source catalog, 2D and 1D spectra, emission-line candidates and redshifts. With 8 workers this takes about 7 minutes and 14 GB of memory, and writes 7.9 GB of products (add <code>--output-root DIR</code> to write them elsewhere):</p>
+<pre class="code-block code-scroll mb-4">pixi run -e gdps romanxyz reduce --config configs/flight.yaml \
+    --config examples/flight_one_sca/one_sca.yaml --n-workers 8</pre>
+                        <p class="text-black-50 text-left mb-4">This yields about 6,700 sources and 1,300 spectra on the detector, with a dozen or more robust emission-line galaxies such as H&alpha; at <i>z</i> = 0.94. All three exposures are at one roll angle, so check the inspection pages for contamination. Please contact the developers to run the code with our internal optical model.</p>
                         <p class="text-black-50 mb-5">
                             <b>Status:</b> version 1.0, used for RomanXYZ I on the Roman commissioning data. Interfaces and product formats may still change. The open-source release will use the MIT License, and contributions and feedback from the Roman community are welcome.
                         </p>
